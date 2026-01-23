@@ -145,6 +145,7 @@ from . import target_STM32H7B0xx
 from . import target_Air001
 from . import target_Air32F103xx
 from . import target_AMA3B1KK
+from . import target_STM32F103C8T6
 
 ## @brief Dictionary of all builtin targets.
 #
@@ -217,6 +218,7 @@ BUILTIN_TARGETS = {
           'nrf91' : target_nRF91xx.NRF91XX,
           'nrf54l' : target_nRF54L15.NRF54L15,
           's32k344': target_S32K344.S32K344,
+          'stm32f103c8t6': target_STM32F103C8T6.STM32F103C8T6,
           'stm32f103rc': target_STM32F103RC.STM32F103RC,
           'stm32f051': target_STM32F051T8.STM32F051,
           'stm32f412xe' : target_STM32F412xx.STM32F412xE,

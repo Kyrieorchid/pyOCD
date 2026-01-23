@@ -23,30 +23,60 @@ DBGMCU_CR = 0xE0042004
 #0111 1110 0011 1111 1111 1111 0000 0000
 DBGMCU_VAL = 0x7E3FFF00
 
-FLASH_ALGO = { 'load_address' : 0x20000000,
-               'instructions' : [
-                                  0xE00ABE00, 0x062D780D, 0x24084068, 0xD3000040, 0x1E644058, 0x1C49D1FA, 0x2A001E52, 0x4770D1F2,
-                                  0x49384839, 0x49396041, 0x20006041, 0x49364770, 0x60c82034, 0x47702000, 0x47702000, 0xb5004a32,
-                                  0x06006910, 0xf7ffd501, 0x68d0ffeb, 0xd1fc07c0, 0xf0406910, 0x61100004, 0xf0406910, 0x61100040,
-                                  0x07c068d0, 0x6910d1fc, 0x0004f020, 0x20006110, 0x4a25bd00, 0x4603b500, 0x06006910, 0xf7ffd501,
-                                  0x68d1ffcf, 0xd1fc07c9, 0xf0406910, 0x61100002, 0x69106153, 0x0040f040, 0x68d06110, 0xd1fc07c0,
-                                  0xf0206910, 0x61100002, 0xbd002000, 0x4d16b570, 0x460e4603, 0x24006928, 0xd5010600, 0xffb0f7ff,
-                                  0x07c068e8, 0xe014d1fc, 0x0001f040, 0x88106128, 0x68e88018, 0xd1fc07c0, 0x88198810, 0xd0054288,
-                                  0xf0206928, 0x61280001, 0xbd702001, 0x1c9b1c92, 0x69281c64, 0x0f56ebb4, 0xf020d3e6, 0x61280001,
-                                  0xbd702000, 0x45670123, 0x40022000, 0xcdef89ab, 0x00000000,
-                                ],
-               'pc_init'          : 0x2000002F,
-               'pc_eraseAll'      : 0x2000003D,
-               'pc_erase_sector'  : 0x20000073,
-               'pc_program_page'  : 0x200000AD,
-               'static_base'      : 0x20000200,
-               'begin_data'       : 0x20001000, # Analyzer uses a max of 1 KB data (256 pages * 4 bytes / page)
-               'page_buffers'    : [0x20001000, 0x20001800],   # Enable double buffering
-               'begin_stack'      : 0x20002800,
-               'min_program_length' : 2,
-               'analyzer_supported' : True,
-               'analyzer_address' : 0x20003000 # Analyzer 0x20003000..0x20003600
-              }
+FLASH_ALGO = {
+    'load_address' : 0x20000000,
+
+    # Flash algorithm as a hex string
+    'instructions': [
+    0xe7fdbe00,
+    0x4603b510, 0x4c442000, 0x48446020, 0x48446060, 0x46206060, 0xf01069c0, 0xd1080f04, 0x5055f245,
+    0x60204c40, 0x60602006, 0x70fff640, 0x200060a0, 0x4601bd10, 0x69004838, 0x0080f040, 0x61104a36,
+    0x47702000, 0x69004834, 0x0004f040, 0x61084932, 0x69004608, 0x0040f040, 0xe0036108, 0x20aaf64a,
+    0x60084930, 0x68c0482c, 0x0f01f010, 0x482ad1f6, 0xf0206900, 0x49280004, 0x20006108, 0x46014770,
+    0x69004825, 0x0002f040, 0x61104a23, 0x61414610, 0xf0406900, 0x61100040, 0xf64ae003, 0x4a2120aa,
+    0x481d6010, 0xf01068c0, 0xd1f60f01, 0x6900481a, 0x0002f020, 0x61104a18, 0x47702000, 0x4603b510,
+    0xf0201c48, 0xe0220101, 0x69004813, 0x0001f040, 0x61204c11, 0x80188810, 0x480fbf00, 0xf01068c0,
+    0xd1fa0f01, 0x6900480c, 0x0001f020, 0x61204c0a, 0x68c04620, 0x0f14f010, 0x4620d006, 0xf04068c0,
+    0x60e00014, 0xbd102001, 0x1c921c9b, 0x29001e89, 0x2000d1da, 0x0000e7f7, 0x40022000, 0x45670123,
+    0xcdef89ab, 0x40003000, 0x00000000
+    ],
+
+    # Relative function addresses
+    'pc_init': 0x20000005,
+    'pc_unInit': 0x20000037,
+    'pc_program_page': 0x200000c1,
+    'pc_erase_sector': 0x20000083,
+    'pc_eraseAll': 0x20000049,
+
+    'static_base' : 0x20000000 + 0x00000004 + 0x00000128,
+    'begin_stack' : 0x20001930,
+    'end_stack' : 0x20000930,
+    'begin_data' : 0x20000000 + 0x1000,
+    'page_size' : 0x400,
+    'analyzer_supported' : False,
+    'analyzer_address' : 0x00000000,
+    # Enable double buffering
+    'page_buffers' : [
+        0x20000130,
+        0x20000530
+    ],
+    'min_program_length' : 0x400,
+
+    # Relative region addresses and sizes
+    'ro_start': 0x4,
+    'ro_size': 0x128,
+    'rw_start': 0x12c,
+    'rw_size': 0x4,
+    'zi_start': 0x130,
+    'zi_size': 0x0,
+
+    # Flash information
+    'flash_start': 0x8000000,
+    'flash_size': 0x20000,
+    'sector_sizes': (
+        (0x0, 0x400),
+    )
+}
 
 
 class STM32F103C8T6(CoreSightTarget):
@@ -60,7 +90,7 @@ class STM32F103C8T6(CoreSightTarget):
         )
 
     def __init__(self, session):
-        super(STM32F103RC, self).__init__(session, self.MEMORY_MAP)
+        super(STM32F103C8T6, self).__init__(session, self.MEMORY_MAP)
         self._svd_location = SVDFile.from_builtin("STM32F103xx.svd")
 
     def post_connect_hook(self):
