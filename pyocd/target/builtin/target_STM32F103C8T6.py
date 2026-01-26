@@ -86,7 +86,7 @@ class STM32F103C8T6(CoreSightTarget):
     MEMORY_MAP = MemoryMap(
         FlashRegion(    start=0x08000000,  length=0x10000,      blocksize=0x400, is_boot_memory=True,
             algo=FLASH_ALGO),
-        RamRegion(      start=0x20000000,  length=0x5e10)
+        RamRegion(      start=0x20000000,  length=0x5000)
         )
 
     def __init__(self, session):
